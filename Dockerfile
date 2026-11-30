@@ -62,6 +62,22 @@ RUN set -eux; \
 
 ENV PATH="/opt/oss-cad-suite/bin:${PATH}"
 
+# Install Bender for Linux x86-64
+ARG BENDER_VERSION=0.32.1
+
+RUN set -eu; \
+    archive="bender-x86_64-unknown-linux-gnu.tar.xz"; \
+    url="https://github.com/pulp-platform/bender/releases/download/v${BENDER_VERSION}"; \
+    tmp_dir="$(mktemp -d)"; \
+    cd "$tmp_dir"; \
+    curl -fsSL --retry 3 -O "${url}/${archive}"; \
+    curl -fsSL --retry 3 -O "${url}/${archive}.sha256"; \
+    sha256sum -c "${archive}.sha256"; \
+    tar -xJf "$archive"; \
+    install -m 0755 bender-x86_64-unknown-linux-gnu/bender /usr/local/bin/bender; \
+    cd /; \
+    rm -rf "$tmp_dir"
+
 # --------------------------------------------------
 # OpenXC7
 # --------------------------------------------------
