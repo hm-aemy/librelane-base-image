@@ -78,6 +78,12 @@ RUN set -eu; \
     cd /; \
     rm -rf "$tmp_dir"
 
+# RISC-V cross compiler for Croc firmware, lz4 headers for Verilator FST traces
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc-riscv64-unknown-elf \
+    liblz4-dev \
+    && rm -rf /var/lib/apt/lists/*
+
 # --------------------------------------------------
 # OpenXC7
 # --------------------------------------------------
